@@ -4,6 +4,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
 
 from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
@@ -41,9 +42,11 @@ st.write(
 # 2. LOAD DATASET
 # -----------------------------------
 
+BASE_DIR = Path(__file__).resolve().parent
+
 @st.cache_data
 def load_data():
-    data = pd.read_csv("titanic.csv")
+    data = pd.read_csv(BASE_DIR / "titanic.csv")
     return data
 
 df = load_data()
