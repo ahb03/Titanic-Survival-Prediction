@@ -50,8 +50,6 @@ def load_data():
     return data
 
 df = load_data()
-
-# Keep original data for EDA and ML
 eda_df = df.copy()
 raw_df = df.copy()
 
